@@ -3,21 +3,34 @@
 A tiny Windows tray app that turns League of Legends team voice (push-to-talk only since [patch 26.23](https://www.leagueoflegends.com/news/game-updates/league-of-legends-patch-26-23-notes/): "Team Voice can only be used with push-to-talk transmission") into a
 toggle: tap to go live, tap again to mute. It presses your Team push-to-talk key for you while you are live.
 
+## How it works in one line
+
+You press a toggle key once: ptt-latch holds your Team push-to-talk key down for you (you're live). Press the toggle
+key again: it lets go (you're muted). Your normal push-to-talk keeps working as before.
+
 ## Setup
 
-1. In League: Settings > Hotkeys > Communication > Team push-to-talk = `End` (ptt-latch presses it for you).
-2. Run `ptt-latch.exe`. A grey dot appears in the tray. Settings are in `ptt-latch.ini` next to the exe
-   (tray menu > Open settings).
+1. Run `ptt-latch.exe`. A grey dot appears in the tray. That's it: ptt-latch reads your Team push-to-talk key from
+   League's settings by itself (League's default is `C`).
+2. Recommended: in League, Settings > Hotkeys > Communication, give Team push-to-talk a second key: `End`.
+   ptt-latch then holds `End` instead of `C`, so `C` still works normally by hand and nothing gets typed into chat
+   when you go live. (Why `End`: Riot ignores some keys when a program presses them; `End` is tested to work, is not
+   used by League and never types anything. See the key list below.)
 3. Optional: tray menu > Start with Windows.
 
 ## Controls
 
-- Toggle key (default `Pause`): live / muted. While League is in front, ptt-latch catches the key itself,
-  because the game blocks normal hotkeys. Many laptops have no Pause key: set `toggle_key` to another key
-  (for example `F9` or `Ctrl+F9`). Outside League the key is registered with Windows as a global hotkey, so
-  a plain letter as `toggle_key` stops working in every other program; use a function key or a modifier combo.
-- Mouse 4 (only while League is in front): tap = toggle, hold = normal push-to-talk (hold while live keeps you live).
-  ptt-latch takes this button over inside League, so do not also bind it there.
+| You want to | Do this |
+|---|---|
+| Go live (open mic) | Press the toggle key, `Pause` by default |
+| Mute again | Press the toggle key again |
+| Talk just while holding a key | Use your normal push-to-talk key (`C`) like always |
+| Use a mouse button instead | Set `mouse_toggle = X1` (Mouse 4) or `X2` (Mouse 5): a tap toggles, a hold is push-to-talk. ptt-latch takes that button over while League is in front, so only use one you don't need for anything else in League |
+
+- Change the toggle key with `toggle_key` in `ptt-latch.ini` (tray menu > Open settings, then Reload settings).
+  Many laptops have no `Pause` key: use for example `F9` or `Ctrl+F9`. Outside League the toggle key is a global
+  Windows hotkey, so use a function key or a combo, not a plain letter.
+- It keeps working when you alt-tab out of the game.
 - Tray menu: Mute now, Open settings, Reload settings, Start with Windows, Quit.
 - Tones are optional (`tones = on`): rising = live, falling = muted, two low = error. Off by default.
 
@@ -51,7 +64,7 @@ Known-bad keys are skipped and named in the log. An explicit `transmit_key` that
 | key | default | meaning |
 |---|---|---|
 | `toggle_key` | `Pause` | F1-F24, Pause, ScrollLock, Insert, Home, End, PageUp, PageDown, Numpad0-9, A-Z, 0-9, optional `Ctrl+`/`Alt+`/`Shift+`/`Win+`; `none` = off. Must differ from the transmit key. |
-| `mouse_toggle` | `X1` | `X1` (Mouse 4), `X2` (Mouse 5), `off` |
+| `mouse_toggle` | `off` | `X1` (Mouse 4), `X2` (Mouse 5) or `off`: tap = toggle, hold = push-to-talk, only while League is in front |
 | `tap_ms` | `250` | a press shorter than this is a tap |
 | `transmit_key` | `auto` | `auto` reads League's `Config\input.ini`; or a key name, `X1`, `X2` |
 | `tones` | `off` | `on` / `off`: short sounds for live / muted / error |

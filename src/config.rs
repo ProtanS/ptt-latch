@@ -11,9 +11,10 @@ pub const DEFAULT_INI: &str = "\
 ; from reaching the game. It must not be the same key as transmit_key.
 toggle_key = Pause
 
-; Mouse button for the mic, only while League is in front: X1 (Mouse 4), X2 (Mouse 5), off.
-; ptt-latch takes the button over there: a short tap toggles the mic, holding it is push-to-talk.
-mouse_toggle = X1
+; Optional mouse button for the mic, only while League is in front: X1 (Mouse 4), X2 (Mouse 5), off.
+; When on, ptt-latch takes that button over in League: a short tap toggles the mic, holding it is push-to-talk.
+; Only turn it on if you don't use that button for anything else in League.
+mouse_toggle = off
 
 ; A mouse press shorter than this many milliseconds counts as a tap.
 tap_ms = 250
@@ -54,7 +55,7 @@ impl Default for Config {
     fn default() -> Self {
         Config {
             toggle: Some((0, 0x13)),
-            mouse: Some(Key::X1),
+            mouse: None,
             tap_ms: 250,
             transmit: Transmit::Auto,
             tones: false,
